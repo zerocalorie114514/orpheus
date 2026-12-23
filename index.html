@@ -198,9 +198,10 @@ body:not(.devmode) .takeaway{display:none}
   background:var(--accent-soft)}
 .frecent{margin-bottom:11px; padding-bottom:9px; border-bottom:1px solid var(--rule-soft)}
 .frecent .rh{font-size:9.5px; letter-spacing:.14em; color:var(--muted); margin-bottom:5px}
-.frecent .rb{display:flex; flex-wrap:wrap; gap:4px}
+.frecent .rb{display:grid; grid-template-rows:repeat(5,22px); gap:4px}
 .frecent button{font:inherit; font-family:var(--mono); font-size:10px; letter-spacing:.03em;
-  padding:3px 7px; cursor:pointer; border:1px solid var(--rule-soft); border-radius:2px;
+  padding:0 7px; cursor:pointer; border:1px solid var(--rule-soft); border-radius:2px;
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left;
   background:var(--surface); color:var(--muted)}
 .frecent button:hover{border-color:var(--accent); color:var(--accent)}
 
@@ -1918,8 +1919,8 @@ function render(){
   document.getElementById("fsortId").setAttribute("aria-pressed", String(S.fsort !== "found"));
   document.getElementById("fsortFound").setAttribute("aria-pressed", String(S.fsort === "found"));
   const rc = document.getElementById("frecent");
-  const hist = (S.recent || []).filter(id => BY_ID[id] && !isMailSide(BY_ID[id])).slice(0, 6);
-  rc.hidden = !!q || hist.length < 2;
+  const hist = (S.recent || []).filter(id => BY_ID[id] && !isMailSide(BY_ID[id])).slice(0, 5);
+  rc.hidden = !!q || !hist.length;
   if (!rc.hidden) {
     rc.innerHTML = '<div class="rh">最近開いた資料</div><div class="rb"></div>';
     const rb = rc.querySelector(".rb");
